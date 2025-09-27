@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="ar">
+
+<head>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الزراعة العمودية</title>
+    <style>
+        body {
+            font-family: Tahoma, Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background: #f9f9f9;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        header,
+        footer {
+            background: #4CAF50;
+            color: white;
+            text-align: center;
+            padding: 10px;
+        }
+
+        nav {
+            background: #333;
+            padding: 10px;
+            text-align: center;
+        }
+
+        nav a {
+            color: white;
+            margin: 0 10px;
+            text-decoration: none;
+            display: inline-block;
+            margin-bottom: 5px;
+        }
+
+        h2,
+        h3 {
+            text-align: center;
+            margin-top: 30px;
+        }
+
+        table {
+            width: 95%;
+            margin: 20px auto;
+            border-collapse: collapse;
+            background: white;
+        }
+
+        table,
+        th,
+        td {
+            border: 1px solid #555;
+        }
+
+        th,
+        td {
+            padding: 10px;
+            text-align: center;
+        }
+
+        ul {
+            width: 95%;
+            margin: 20px auto;
+            list-style-type: disc;
+            padding-left: 20px;
+        }
+
+        @media screen and (max-width:768px) {
+            nav a {
+                display: block;
+                margin: 5px 0;
+            }
+
+            table,
+            th,
+            td,
+            ul {
+                font-size: 14px;
+            }
+        }
+    </style>
+    <script src="script.js"></script>
+</head>
+
+<body>
+    <header>
+        <h1>مشروع الأمن الغذائي في الأردن</h1>
+    </header>
+
+    <nav>
+        <a href="66.html">الرئيسية</a>
+        <a href="page1.html">الزراعة</a>
+        <a href="page2.html">الري</a>
+        <a href="page3.html">المحاصيل</a>
+        <a href="page4.html">النباتات</a>
+        <a href="page6.html">الأمراض النباتية</a>
+    </nav>
+
+    <main>
+        <h2>🌿 الزراعة العمودية في الأردن</h2>
+        <ul>
+            <li>قطاع ناشئ يستفيد من التقنيات الحديثة مثل الزراعة المائية لإنتاج المحاصيل بطرق مستدامة</li>
+            <li>الهدف: زيادة الإنتاجية – تقليل استهلاك المياه – تخفيف الاعتماد على الاستيراد – دعم الأمن الغذائي</li>
+            <li>مثال تطبيقي: مزرعة الدار في المفرق التي تنتج الفراولة باستخدام نظام عمودي مائي</li>
+            <li>الدعم الحكومي: وزارة الزراعة تشجع على التوسع في الزراعة العمودية ضمن خطط الأمن الغذائي.</li>
+        </ul>
+
+        <table>
+            <tr>
+                <td>الآلية</td>
+                <td>الوصف</td>
+                <td>الهدف</td>
+            </tr>
+            <tr>
+                <th>الزراعة المائية (Hydroponics)</th>
+                <th>زراعة النباتات دون تربة، بتغذيتها عبر محلول مائي غني بالعناصر</th>
+                <th>تقليل استهلاك المياه وزيادة سرعة النمو</th>
+            </tr>
+            <tr>
+                <th>البيئة المُتحكم بها (CEA)</th>
+                <th>ضبط الحرارة، الرطوبة، الإضاءة، وثاني أكسيد الكربون</th>
+                <th>توفير الظروف المثالية للنمو طوال العام</th>
+            </tr>
+            <tr>
+                <th>المصابيح LED</th>
+                <th>إضاءة صناعية تحاكي ضوء الشمس داخل البيوت المغلقة</th>
+                <th>ضمان نمو النباتات على مدار العام وزيادة الإنتاجية</th>
+            </tr>
+        </table>\
+        <script>
+            fetch('data.json')
+                .then(response => response.json())
+                .then(data => {
+                    const tableBody = document.querySelector('#crops-table tbody');
+                    data.crops.forEach(crop => {
+                        const row = document.createElement('tr');
+                        tableBody.appendChild(row);
+                    });
+                });
+        </script>
+
+    </main>
+
+    <footer>
+        <h1>مشروع الأمن الغذائي في الأردن</h1>
+    </footer>
+</body>
+
+</html>

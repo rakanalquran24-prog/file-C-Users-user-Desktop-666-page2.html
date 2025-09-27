@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="ar">
+
+<head>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الأمراض النباتية</title>
+    <style>
+        body {
+            font-family: Tahoma, Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background: #f9f9f9;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        header,
+        footer {
+            background: #4CAF50;
+            color: white;
+            text-align: center;
+            padding: 10px;
+        }
+
+        nav {
+            background: #333;
+            padding: 10px;
+            text-align: center;
+        }
+
+        nav a {
+            color: white;
+            margin: 0 10px;
+            text-decoration: none;
+            display: inline-block;
+            margin-bottom: 5px;
+        }
+
+        h2,
+        h3 {
+            text-align: center;
+            margin-top: 30px;
+        }
+
+        table {
+            width: 95%;
+            margin: 20px auto;
+            border-collapse: collapse;
+            background: white;
+        }
+
+        table,
+        th,
+        td {
+            border: 1px solid #555;
+        }
+
+        th,
+        td {
+            padding: 10px;
+            text-align: center;
+        }
+
+        .gallery {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
+            margin: 20px;
+        }
+
+        .gallery img {
+            width: 220px;
+            height: auto;
+            border-radius: 12px;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+        }
+
+        @media screen and (max-width:768px) {
+            nav a {
+                display: block;
+                margin: 5px 0;
+            }
+
+            table,
+            th,
+            td {
+                font-size: 14px;
+            }
+
+            .gallery img {
+                width: 100%;
+                max-width: 180px;
+            }
+        }
+    </style>
+    <script src="script.js"></script>
+</head>
+
+<body>
+    <header>
+        <h1>مشروع الأمن الغذائي في الأردن</h1>
+    </header>
+
+    <nav>
+        <a href="66.html">الرئيسية</a>
+        <a href="page1.html">الزراعة</a>
+        <a href="page2.html">الري</a>
+        <a href="page3.html">المحاصيل</a>
+        <a href="page4.html">النباتات</a>
+        <a href="page5.html">الزراعة العمودية</a>
+
+    </nav>
+
+    <main>
+        <h2>أمراض النباتات</h2>
+
+        <h3>الأمراض الفطرية</h3>
+        <table>
+            <tr>
+                <td>المرض</td>
+                <td>الأعراض</td>
+                <td>ظروف الانتشار</td>
+                <td>الأثر على النبات</td>
+            </tr>
+            <tr>
+                <th>البياض الدقيقي</th>
+                <th>نمو أبيض ناعم على الأوراق والبراعم</th>
+                <th>مناخ دافئ مع رطوبة</th>
+                <th>إضعاف الأوراق وتقليل الإنتاجية</th>
+            </tr>
+            <tr>
+                <th>البقعة السوداء</th>
+                <th>بقع سوداء مستديرة على الأوراق</th>
+                <th>الطقس الممطر الطويل</th>
+                <th>تساقط الأوراق وضعف النمو</th>
+            </tr>
+            <tr>
+                <th>الصدأ</th>
+                <th>بثور برتقالية صدئة أسفل الأوراق</th>
+                <th>طقس بارد ورطب</th>
+                <th>إضعاف عملية التمثيل الضوئي</th>
+            </tr>
+            <tr>
+                <th>العفن الرمادي</th>
+                <th>تحلل الأوراق والبتلات والبراعم</th>
+                <th>رطوبة عالية وضعف التهوية</th>
+                <th>تلف الثمار والأزهار</th>
+            </tr>
+        </table>
+        <script>
+            fetch('data.json')
+                .then(response => response.json())
+                .then(data => {
+                    const tableBody = document.querySelector('#crops-table tbody');
+                    data.crops.forEach(crop => {
+                        const row = document.createElement('tr');
+                        tableBody.appendChild(row);
+                    });
+                });
+        </script>
+
+        <div class="gallery">
+            <img src="img6/WhatsApp Image 2025-09-26 at 12.48.38_84397036.jpg" alt="البياض الدقيقي">
+            <img src="img6/WhatsApp Image 2025-09-26 at 12.48.48_1fad8af5.jpg" alt="السواد الدقيقي">
+
+            <img src="img6/WhatsApp Image 2025-09-26 at 12.48.54_5e8f0a2b.jpg" alt="العفن الرمادي">
+
+            <img src="img6/WhatsApp Image 2025-09-26 at 12.49.10_32b58c42.jpg" alt="الصدأ">
+
+        </div>
+
+
+        <h3>أمراض النيماتودا (الديدان الخيطية)</h3>
+        <table>
+            <tr>
+                <td>المسبب</td>
+                <td>الأعراض</td>
+                <td>الأثر</td>
+            </tr>
+            <tr>
+                <th>الديدان الخيطية في التربة</th>
+                <th>هجوم على الجذور الصغيرة</th>
+                <th>تعفن الجذور، ضعف امتصاص المياه والعناصر، اصفرار النبات</th>
+            </tr>
+        </table>
+        <script>
+            fetch('data.json')
+                .then(response => response.json())
+                .then(data => {
+                    const tableBody = document.querySelector('#crops-table tbody');
+                    data.crops.forEach(crop => {
+                        const row = document.createElement('tr');
+                        tableBody.appendChild(row);
+                    });
+                });
+        </script>
+
+        <div class="gallery">
+            <img src="img6/WhatsApp Image 2025-09-26 at 12.49.17_31ec58b8.jpg" alt="الديدان الخيطية">
+
+        </div>
+
+        <h3>أمراض أخرى</h3>
+        <table>
+            <tr>
+                <td>المرض</td>
+                <td>الأعراض</td>
+                <td>الأثر</td>
+            </tr>
+            <tr>
+                <th>الذبول</th>
+                <th>ذبول الأوراق، تعفن الجذور</th>
+                <th>موت النبات تدريجياً</th>
+            </tr>
+            <tr>
+                <th>التبقع</th>
+                <th>بقع على الأوراق أو السيقان</th>
+                <th>تقليل كفاءة التمثيل الضوئي</th>
+            </tr>
+            <tr>
+                <th>التفحم</th>
+                <th>اسوداد وتلف الأنسجة، إصابة البذور</th>
+                <th>ضعف الإنبات وتدمير المحصول</th>
+            </tr>
+        </table>
+        <script>
+            fetch('data.json')
+                .then(response => response.json())
+                .then(data => {
+                    const tableBody = document.querySelector('#crops-table tbody');
+                    data.crops.forEach(crop => {
+                        const row = document.createElement('tr');
+                        tableBody.appendChild(row);
+                    });
+                });
+        </script>
+
+
+        <h3>صور الأمراض</h3>
+        <div class="gallery">
+            <img src="img7/WhatsApp Image 2025-09-26 at 13.23.30_cd0b6337.jpg" alt="الذبول">
+
+            <img src="img7/WhatsApp Image 2025-09-26 at 13.23.30_1b2a986a.jpg" alt="التبقع">
+
+            <img src="img7/WhatsApp Image 2025-09-26 at 13.23.30_021f78a6.jpg" alt="التفحم">
+
+        </div>
+
+    </main>
+
+    <footer>
+        <h1>مشروع الأمن الغذائي في الأردن</h1>
+    </footer>
+</body>
+
+</html>

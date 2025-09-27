@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="ar">
+
+<head>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>النباتات</title>
+    <style>
+        /* نفس CSS */
+        body {
+            font-family: Tahoma, Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background: #f9f9f9;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        header,
+        footer {
+            background: #4CAF50;
+            color: white;
+            text-align: center;
+            padding: 10px;
+        }
+
+        nav {
+            background: #333;
+            padding: 10px;
+            text-align: center;
+        }
+
+        nav a {
+            color: white;
+            margin: 0 10px;
+            text-decoration: none;
+            display: inline-block;
+            margin-bottom: 5px;
+        }
+
+        h2,
+        h3 {
+            text-align: center;
+            margin-top: 30px;
+        }
+
+        table {
+            width: 95%;
+            margin: 20px auto;
+            border-collapse: collapse;
+            background: white;
+        }
+
+        table,
+        th,
+        td {
+            border: 1px solid #555;
+        }
+
+        th,
+        td {
+            padding: 10px;
+            text-align: center;
+        }
+
+        .gallery {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
+            margin: 20px;
+        }
+
+        .gallery div {
+            text-align: center;
+        }
+
+        .gallery img {
+            width: 220px;
+            height: auto;
+            border-radius: 12px;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+        }
+
+        @media screen and (max-width:768px) {
+            nav a {
+                display: block;
+                margin: 5px 0;
+            }
+
+            table,
+            th,
+            td {
+                font-size: 14px;
+            }
+
+            .gallery img {
+                width: 100%;
+                max-width: 180px;
+            }
+        }
+    </style>
+    <script src="script.js"></script>
+</head>
+
+<body>
+    <header>
+        <h1>مشروع الأمن الغذائي في الأردن</h1>
+    </header>
+
+    <nav>
+        <a href="66.html">الرئيسية</a>
+        <a href="page1.html">الزراعة</a>
+        <a href="page2.html">الري</a>
+        <a href="page3.html">المحاصيل</a>
+
+        <a href="page5.html">الزراعة العمودية</a>
+        <a href="page6.html">الأمراض النباتية</a>
+
+    </nav>
+
+    <main>
+        <h2>النباتات المتوفرة في الأردن</h2>
+        <table>
+            <tr>
+                <td>النبات</td>
+                <td>مثال على النبات</td>
+                <td>مكان التواجد</td>
+            </tr>
+            <tr>
+                <th>اشجار الغابات</th>
+                <th>البلوط والصنوبر</th>
+                <th>الغابات الشمالية والمناطق الجبلية</th>
+            </tr>
+            <tr>
+                <th>النباتات الموسمية</th>
+                <th>البطم الفلسطيني، البطم الأطلسي، الإجاص البري، الزيتون البري، اللوز</th>
+                <th>تظهر في مواسم محددة وتنتشر حسب التربة والمناخ</th>
+            </tr>
+            <tr>
+                <th> نباتات الهضاب والمناطق السهوبيه</th>
+                <th>البلان، الرتم الشائع، الشنان</th>
+                <th>تنمو في المناطق الصخرية والهضاب المفتوحة</th>
+            </tr>
+            <tr>
+                <th>نباتات الوديان</th>
+                <th>الحلبة، الزعتر البري</th>
+                <th>تنتشر قرب الأودية والمجاري المائية</th>
+            </tr>
+        </table>
+        <script>
+            fetch('data.json')
+                .then(response => response.json())
+                .then(data => {
+                    const tableBody = document.querySelector('#crops-table tbody');
+                    data.crops.forEach(crop => {
+                        const row = document.createElement('tr');
+                        tableBody.appendChild(row);
+                    });
+                });
+        </script>
+
+        <div class="gallery">
+            <img src="img 4/WhatsApp Image 2025-09-26 at 09.20.42_b04aaa65.jpg" alt="اشجار الغابات">
+            <p>اشجار الغابات</p>
+
+            <img src="img 4/WhatsApp Image 2025-09-26 at 09.20.43_871cd0b1.jpg" alt="النباتات الموسميه">
+            <p>النباتات الموسميه</p>
+
+            <img src="img 4/WhatsApp Image 2025-09-26 at 09.20.42_98969506.jpg" alt="نباتات الهضاب والمناطق السهوبيه">
+            <p>نباتات الهضاب و المناطق السهوبيه</p>
+
+            <img src="img 4/WhatsApp Image 2025-09-26 at 09.20.43_e51470ef.jpg" alt="نباتات الوديان">
+            <p>نباتات الوديان</p>
+
+        </div>
+
+        <h2>النباتات النادرة</h2>
+        <table>
+            <thead>
+                <tr>
+                    <td>النبات</td>
+                    <td>النوع / الاسم العلمي</td>
+                    <td>الخصائص</td>
+                    <td>مكان التواجد</td>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <th>الأوركيد</th>
+                    <th>Orchidaceae</th>
+                    <th>نبات زهري نادر وحساس</th>
+                    <th>المناطق الجبلية الرطبة، شمال الأردن</th>
+                </tr>
+                <tr>
+                    <th>Limonium spicatum</th>
+                    <th>نبات ملحي معمر</th>
+                    <th>يتحمل الملوحة، نادر جداً</th>
+                    <th>الموائل المالحة في وادي الأردن وحول البحر الميت</th>
+                </tr>
+                <tr>
+                    <th>الزعتر البري والفارسي</th>
+                    <th>Thymus spp.</th>
+                    <th>نبات عطري طبي مهدد بالانقراض</th>
+                    <th>الجبال والأودية والمسطية والمناطق السهلية</th>
+                </tr>
+                <tr>
+                    <th>الورود الوطنية</th>
+                    <th>زهرة بنفسجية داكنة تميل للسواد</th>
+                    <th>من أندر الزهور عالميًا ورمز وطني</th>
+                    <th>مناطق محدودة جدًا في الأردن</th>
+                </tr>
+            </tbody>
+        </table>
+        <script>
+            fetch('data.json')
+                .then(response => response.json())
+                .then(data => {
+                    const tableBody = document.querySelector('#crops-table tbody');
+                    data.crops.forEach(crop => {
+                        const row = document.createElement('tr');
+                        tableBody.appendChild(row);
+                    });
+                });
+        </script>
+
+
+        <h3>صور النباتات</h3>
+        <div class="gallery">
+            <div><img src="img 5/WhatsApp Image 2025-09-26 at 09.20.51_912add2f.jpg" alt="الأوركيد">
+                <p>الأوركيد</p>
+            </div>
+            <div><img src="img 5/WhatsApp Image 2025-09-26 at 09.20.52_901873ce.jpg" alt="نبات ملحي معمر">
+                <p>نبات ملحي معمر</p>
+            </div>
+            <div><img src="img 5/WhatsApp Image 2025-09-26 at 09.20.51_871c6e9f.jpg" alt="الزعتر البري">
+                <p>الزعتر البري</p>
+            </div>
+            <div><img src="img 5/WhatsApp Image 2025-09-26 at 09.20.51_863a204a.jpg" alt="الزهرة الوطنية">
+                <p>الزهرة الوطنية</p>
+            </div>
+        </div>
+
+    </main>
+
+    <footer>
+        <h1>مشروع الأمن الغذائي في الأردن</h1>
+    </footer>
+</body>
+
+</html>
